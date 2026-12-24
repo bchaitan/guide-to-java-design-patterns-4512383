@@ -4,24 +4,18 @@ public class App {
 
 
     public static void main(String[] args) {
-        UserInterface roadUserInterface = createUserInterface("RED");
-        UserInterface mountainUserInterface = createUserInterface("BLUE");
+        UserInterface redUserInterface = createUserInterface("RED");
+        UserInterface blueUserInterface = createUserInterface("BLUE");
 
-        System.out.println(roadUserInterface);
-        System.out.println(mountainUserInterface);
+        System.out.println(redUserInterface);
+        System.out.println(blueUserInterface);
 
     }
 
 
     private static UserInterface createUserInterface(String color) {
-        if (color.equalsIgnoreCase("RED")) {
-            return new UserInterface(new RedButton(), new RedScrollBar());
-        } else if (color.equalsIgnoreCase("BLUE")) {
-            return new UserInterface(new BlueButton(), new BlueScrollBar());
-        } else {
-            throw new IllegalArgumentException("Color not supported");
-        }
-
+        UserInterfaceFactory factory = InterfaceFactoryMaker.getFactory(color);
+        return new UserInterface(factory.createButton(), factory.createScrollBar());
     }
 
 }
