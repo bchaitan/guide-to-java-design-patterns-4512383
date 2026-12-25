@@ -1,13 +1,13 @@
 package com.example;
 
-public class CouchRoom extends RoomDecorator {
-    public CouchRoom(Room room) {
+public class RoomwithTable extends RoomDecorator {
+    public RoomwithTable(Room room) {
         super(room);
     }
 
     @Override
     public void printFurniture() {
         super.printFurniture();
-        System.out.println("Couch");
+        System.out.println("Table");
     }
 }

@@ -10,12 +10,12 @@ public class House {
         System.out.println();
 
         // create a room with a carpet and a couch
-        var couchRoom = new CouchRoom(room);
+        var couchRoom = new RoomwithCouch(room);
         couchRoom.printFurniture();
         System.out.println();
 
         // create a room with a carpet, a couch and a table
-        var tableRoom = new TableRoom(couchRoom);
+        var tableRoom = new RoomwithTable(couchRoom);
         tableRoom.printFurniture();
 
     }
