@@ -14,4 +14,8 @@ public class Song {
         return notes;
     }
 
+    public void play() {
+        notes.forEach(Note::play);
+    }
+
 }
