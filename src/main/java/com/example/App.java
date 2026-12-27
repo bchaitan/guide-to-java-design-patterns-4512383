@@ -10,6 +10,11 @@ public class App {
         var canada = new Country("Canada");
         var argentina = new Country("Argentina");
 
+        var inventory = new Inventory(new Country[] { india, poland, nigeria, canada, argentina });
+        for (var country : inventory) {
+            System.out.println(country.getName());
+        }
+
     }
 
 }
