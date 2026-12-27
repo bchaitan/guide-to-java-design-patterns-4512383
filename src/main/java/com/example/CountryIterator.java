@@ -14,20 +14,19 @@ public class CountryIterator implements Iterator<Country>{
 
   @Override
   public boolean hasNext() {
-    return index < inventory.getCountries().length;
+    var countries = inventory.getCountries();
+    while (index < countries.length
+        && countries[index].getName().toLowerCase().startsWith("n")) {
+      index++;
+    }
+    return index < countries.length;
   }
 
   @Override
   public Country next() {
-    if (hasNext()) {
-      var country = inventory.getCountries()[index++];
-      if (!country.getName().toLowerCase().startsWith("n")) {
-        return country;
-      }else {
-        return next();
-      }
-    }else {
-    throw new java.util.NoSuchElementException();
+    if (!hasNext()) {
+      throw new java.util.NoSuchElementException();
     }
+    return inventory.getCountries()[index++];
   }
 }
