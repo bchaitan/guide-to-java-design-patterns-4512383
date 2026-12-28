@@ -1,20 +1,19 @@
 package com.example;
 
 public class MediaPlayer {
-    private boolean isPlaying;
+    private PlayerState mediaPlayerState;
 
     public MediaPlayer() {
-        this.isPlaying = false;
+        this.mediaPlayerState = new PausedState();
+    }
+
+    public void setMediaPlayerState(PlayerState mediaPlayerState) {
+        this.mediaPlayerState = mediaPlayerState;
     }
 
     public void pressButton() {
-        if (this.isPlaying) {
-            pause();
-            this.isPlaying = false;
-        } else {
-            play();
-            this.isPlaying = true;
-        }
+        mediaPlayerState.pressButton(this);
+        
     }
 
     public void play() {
